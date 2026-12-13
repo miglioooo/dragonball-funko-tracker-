@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="dbGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffb703"/>
+      <stop offset="60%" stop-color="#fb8500"/>
+      <stop offset="100%" stop-color="#d9480f"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0d0f17"/>
+  <circle cx="256" cy="256" r="180" fill="url(#dbGrad)"/>
+  <circle cx="200" cy="185" r="36" fill="rgba(255,255,255,0.28)"/>
+  <!-- 4-star dragon ball -->
+  <polygon points="256,165 266,195 298,195 272,213 282,243 256,225 230,243 240,213 214,195 246,195" fill="#c1121f"/>
+  <polygon points="185,245 193,267 216,267 197,280 205,302 185,288 165,302 173,280 154,267 177,267" fill="#c1121f"/>
+  <polygon points="327,245 335,267 358,267 339,280 347,302 327,288 307,302 315,280 296,267 319,267" fill="#c1121f"/>
+  <polygon points="256,305 264,327 287,327 268,340 276,362 256,348 236,362 244,340 225,327 248,327" fill="#c1121f"/>
+</svg>
