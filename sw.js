@@ -1,4 +1,4 @@
-const CACHE_NAME = "db-funko-v2";
+const CACHE_NAME = "db-funko-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,8 @@ const ASSETS = [
   "./app.js",
   "./data.js",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {

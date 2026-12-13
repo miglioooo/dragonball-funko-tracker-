@@ -3,7 +3,7 @@
 
 const INITIAL_POPS = [
   // ==================== DRAGON BALL ====================
-  { id: "db-09", number: "09", name: "Goku", series: "Dragon Ball", variant: "Common" },
+  { id: "db-09", number: "09", name: "Goku", series: "Dragon Ball Z", variant: "Common" },
   { id: "db-109", number: "109", name: "Goku (Flying Nimbus)", series: "Dragon Ball", variant: "Galactic Toys / Common" },
   { id: "db-109-org", number: "109", name: "Goku (Flying Nimbus - Orange)", series: "Dragon Ball", variant: "Galactic Toys Exclusive" },
   { id: "db-110", number: "110", name: "Bulma", series: "Dragon Ball", variant: "Common" },
@@ -144,7 +144,7 @@ const INITIAL_POPS = [
   { id: "dbd-1787", number: "1787", name: "Super Saiyan Goku (Mini)", series: "Dragon Ball Daima", variant: "Exclusive" },
 
   // ==================== EXTRA DRAGON BALL ====================
-  { id: "db-09-bw", number: "09", name: "Goku (Black & White)", series: "Dragon Ball", variant: "Barnes & Noble Exclusive" },
+  { id: "db-09-bw", number: "09", name: "Goku (Black & White)", series: "Dragon Ball Z", variant: "Barnes & Noble Exclusive" },
   { id: "db-110-chase", number: "110", name: "Bulma (Pink)", series: "Dragon Ball", variant: "Common" },
   { id: "db-384-pe", number: "384", name: "Master Roshi (Max Power)", series: "Dragon Ball", variant: "Specialty Series" },
   { id: "db-515-gitd", number: "515", name: "Kid Goku (Kamehameha Metallic)", series: "Dragon Ball", variant: "Exclusive" },

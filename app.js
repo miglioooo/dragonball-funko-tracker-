@@ -113,7 +113,7 @@ function render() {
           <div class="pop-info">
             <div class="pop-meta">
               <span class="pop-num">#${escapeHtml(pop.number)}</span>
-              <span class="pop-series">${escapeHtml(pop.series)}</span>
+              <span class="pop-series ${getSeriesTagClass(pop.series)}">${escapeHtml(pop.series)}</span>
             </div>
             <h3 class="pop-name">${escapeHtml(pop.name)}</h3>
             <p class="pop-variant">${escapeHtml(pop.variant || "Common")}</p>
@@ -151,6 +151,17 @@ function renderSeriesStats() {
       `;
     })
     .join("");
+}
+
+function getSeriesTagClass(series) {
+  switch (series) {
+    case "Dragon Ball": return "tag-db";
+    case "Dragon Ball Z": return "tag-dbz";
+    case "Dragon Ball GT": return "tag-dbgt";
+    case "Dragon Ball Super": return "tag-dbs";
+    case "Dragon Ball Daima": return "tag-dbd";
+    default: return "";
+  }
 }
 
 function escapeHtml(str) {
