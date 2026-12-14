@@ -110,6 +110,12 @@ function render() {
       const cardClass = st === "owned" ? "is-owned" : st === "wishlist" ? "is-wishlist" : "";
       return `
         <article class="pop-card ${cardClass}" data-id="${pop.id}">
+          <div class="pop-thumb ${getSeriesTagClass(pop.series)}">
+            ${pop.image
+              ? `<img src="${escapeHtml(pop.image)}" alt="${escapeHtml(pop.name)}" loading="lazy" onerror="this.remove()" />`
+              : `<span class="thumb-num">#${escapeHtml(pop.number)}</span>`
+            }
+          </div>
           <div class="pop-info">
             <div class="pop-meta">
               <span class="pop-num">#${escapeHtml(pop.number)}</span>
