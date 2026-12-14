@@ -1,4 +1,4 @@
-const CACHE_NAME = "db-funko-v4";
+const CACHE_NAME = "db-funko-v5";
 const ASSETS = [
   "./",
   "./index.html",

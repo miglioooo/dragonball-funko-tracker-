@@ -33,8 +33,35 @@ function saveState() {
   }
 }
 
+const SAGA_ORDER = {
+  "Dragon Ball": 1,
+  "Dragon Ball Z": 2,
+  "Dragon Ball GT": 3,
+  "Dragon Ball Super": 4,
+  "Dragon Ball Daima": 5
+};
+
 function getAllPops() {
-  return [...INITIAL_POPS, ...state.customPops];
+  return [...INITIAL_POPS, ...state.customPops].sort((a, b) => {
+    const sagaDiff = (SAGA_ORDER[a.series] || 99) - (SAGA_ORDER[b.series] || 99);
+    if (sagaDiff !== 0) return sagaDiff;
+    const numA = parseInt(a.number, 10) || 0;
+    const numB = parseInt(b.number, 10) || 0;
+    return numA - numB;
+  });
+}
+
+function getEstimatedValue(pop) {
+  if (typeof pop.value === "number") return pop.value;
+  const v = (pop.variant || "").toLowerCase();
+  if (v.includes("planet arlia") || v.includes("toy tokyo")) return 250;
+  if (v.includes("sdcc") || v.includes("nycc") || v.includes("eccc") || v.includes("dragon con")) return 95;
+  if (v.includes("10-inch") || v.includes("jumbo")) return 65;
+  if (v.includes("chase")) return 60;
+  if (v.includes("6-inch") || v.includes("super sized")) return 45;
+  if (v.includes("gitd") || v.includes("glow") || v.includes("metallic") || v.includes("flocked") || v.includes("chrome")) return 38;
+  if (v.includes("exclusive") || v.includes("specialty") || v.includes("previews") || v.includes("chalice") || v.includes("galactic") || v.includes("hot topic") || v.includes("boxlunch") || v.includes("gamestop") || v.includes("funimation") || v.includes("over9000") || v.includes("2-pack") || v.includes("ride")) return 28;
+  return 15;
 }
 
 function setPopStatus(id, targetStatus) {
@@ -63,20 +90,17 @@ function render() {
   });
 
   let ownedCount = 0;
-  let wishlistCount = 0;
   let missingCount = 0;
 
   seriesFiltered.forEach((p) => {
     const st = state.collection[p.id];
     if (st === "owned") ownedCount++;
-    else if (st === "wishlist") wishlistCount++;
     else missingCount++;
   });
 
   document.getElementById("countAll").textContent = seriesFiltered.length;
   document.getElementById("countOwned").textContent = ownedCount;
   document.getElementById("countMissing").textContent = missingCount;
-  document.getElementById("countWishlist").textContent = wishlistCount;
 
   // Global stats in header
   const totalOwned = allPops.filter((p) => state.collection[p.id] === "owned").length;
@@ -89,8 +113,7 @@ function render() {
   const finalPops = seriesFiltered.filter((p) => {
     const st = state.collection[p.id];
     if (state.status === "owned") return st === "owned";
-    if (state.status === "wishlist") return st === "wishlist";
-    if (state.status === "missing") return !st;
+    if (state.status === "missing") return st !== "owned";
     return true;
   });
 
@@ -107,7 +130,8 @@ function render() {
   listEl.innerHTML = finalPops
     .map((pop) => {
       const st = state.collection[pop.id];
-      const cardClass = st === "owned" ? "is-owned" : st === "wishlist" ? "is-wishlist" : "";
+      const cardClass = st === "owned" ? "is-owned" : "";
+      const estValue = getEstimatedValue(pop);
       return `
         <article class="pop-card ${cardClass}" data-id="${pop.id}">
           <div class="pop-thumb ${getSeriesTagClass(pop.series)}">
@@ -118,15 +142,14 @@ function render() {
           </div>
           <div class="pop-info">
             <div class="pop-meta">
-              <span class="pop-num">#${escapeHtml(pop.number)}</span>
               <span class="pop-series ${getSeriesTagClass(pop.series)}">${escapeHtml(pop.series)}</span>
+              <span class="pop-value">~€${estValue}</span>
             </div>
             <h3 class="pop-name">${escapeHtml(pop.name)}</h3>
             <p class="pop-variant">${escapeHtml(pop.variant || "Common")}</p>
           </div>
           <div class="pop-actions">
             <button class="action-btn owned-btn ${st === "owned" ? "active" : ""}" data-action="owned" title="Segna come preso" aria-label="Segna come preso">✓</button>
-            <button class="action-btn wish-btn ${st === "wishlist" ? "active" : ""}" data-action="wishlist" title="Aggiungi a Wishlist" aria-label="Aggiungi a Wishlist">★</button>
           </div>
         </article>
       `;
