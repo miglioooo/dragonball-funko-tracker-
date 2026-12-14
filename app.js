@@ -51,17 +51,8 @@ function getAllPops() {
   });
 }
 
-function getEstimatedValue(pop) {
-  if (typeof pop.value === "number") return pop.value;
-  const v = (pop.variant || "").toLowerCase();
-  if (v.includes("planet arlia") || v.includes("toy tokyo")) return 250;
-  if (v.includes("sdcc") || v.includes("nycc") || v.includes("eccc") || v.includes("dragon con")) return 95;
-  if (v.includes("10-inch") || v.includes("jumbo")) return 65;
-  if (v.includes("chase")) return 60;
-  if (v.includes("6-inch") || v.includes("super sized")) return 45;
-  if (v.includes("gitd") || v.includes("glow") || v.includes("metallic") || v.includes("flocked") || v.includes("chrome")) return 38;
-  if (v.includes("exclusive") || v.includes("specialty") || v.includes("previews") || v.includes("chalice") || v.includes("galactic") || v.includes("hot topic") || v.includes("boxlunch") || v.includes("gamestop") || v.includes("funimation") || v.includes("over9000") || v.includes("2-pack") || v.includes("ride")) return 28;
-  return 15;
+function getSearchQuery(pop) {
+  return encodeURIComponent(`Funko Pop ${pop.name} ${pop.number} Dragon Ball`);
 }
 
 function setPopStatus(id, targetStatus) {
@@ -131,7 +122,7 @@ function render() {
     .map((pop) => {
       const st = state.collection[pop.id];
       const cardClass = st === "owned" ? "is-owned" : "";
-      const estValue = getEstimatedValue(pop);
+      const q = getSearchQuery(pop);
       return `
         <article class="pop-card ${cardClass}" data-id="${pop.id}">
           <div class="pop-thumb ${getSeriesTagClass(pop.series)}">
@@ -143,10 +134,14 @@ function render() {
           <div class="pop-info">
             <div class="pop-meta">
               <span class="pop-series ${getSeriesTagClass(pop.series)}">${escapeHtml(pop.series)}</span>
-              <span class="pop-value">~€${estValue}</span>
             </div>
             <h3 class="pop-name">${escapeHtml(pop.name)}</h3>
             <p class="pop-variant">${escapeHtml(pop.variant || "Common")}</p>
+            <div class="pop-links">
+              <a class="price-link" href="https://www.amazon.it/s?k=${q}" target="_blank" rel="noopener noreferrer">Amazon</a>
+              <a class="price-link" href="https://www.ebay.it/sch/i.html?_nkw=${q}" target="_blank" rel="noopener noreferrer">eBay</a>
+              <a class="price-link" href="https://www.vinted.it/catalog?search_text=${q}" target="_blank" rel="noopener noreferrer">Vinted</a>
+            </div>
           </div>
           <div class="pop-actions">
             <button class="action-btn owned-btn ${st === "owned" ? "active" : ""}" data-action="owned" title="Segna come preso" aria-label="Segna come preso">✓</button>

@@ -308,13 +308,27 @@ html, body {
   border-radius: 6px;
 }
 
-.pop-value {
+.pop-links {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.price-link {
   font-size: 11px;
-  font-weight: 700;
-  color: var(--accent-gold);
-  background: rgba(255, 183, 3, 0.14);
-  padding: 2px 7px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
   border-radius: 6px;
+  text-decoration: none;
+}
+
+.price-link:active {
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .pop-series {
